@@ -66,7 +66,7 @@ This is a paragraph:
 
 end code block
 
-# session 은 사용자의 id를 등록해주는것이다.
+  session 은 사용자의 id를 등록해주는것이다.
   즉 클라이언트에서 사용자를 구분케 해주는 기능
   그 내용은 Cookie에 저장되어 있다.
 
