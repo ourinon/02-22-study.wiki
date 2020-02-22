@@ -27,8 +27,8 @@ html 상 로직
 This is a paragraph:
 
     {{ field.field.widget.name }}
-{% ifequal field.name 'contents' %}
-{% endifequal %}
+    {% ifequal field.name 'contents' %}
+    {% endifequal %}
 
 end code block
 
@@ -36,11 +36,11 @@ end code block
 
 This is a paragraph:
 
-try:
-    fcuser = Fcuser.object.get(username=username)
-excepte Fcuser.DoesNotExist:
-    self.add_error('username', '아이디가 없습니다.')
-    return
+    try:
+        fcuser = Fcuser.object.get(username=username)
+    excepte Fcuser.DoesNotExist:
+        self.add_error('username', '아이디가 없습니다.')
+        return
 
 end code block
 
@@ -48,12 +48,12 @@ detail 부분에서 예외 처리하는 로직
 
 This is a paragraph:
 
-from django.http import Http404
+    from django.http import Http404
 
-try:
-    board = Board.object.get(pk=pk)
-except Board.DoesNotExist:
-    raise Http404('게시글을 찾을 수 없습니다.')
+    try:
+        board = Board.object.get(pk=pk)
+    except Board.DoesNotExist:
+        raise Http404('게시글을 찾을 수 없습니다.')
 
 end code block
 
@@ -61,7 +61,7 @@ end code block
 
 This is a paragraph:
 
-if not request.session.get('user')
+    if not request.session.get('user')
     return redirect('/fcuser/login/')
 
 end code block
@@ -81,19 +81,19 @@ foreignKey - 1대n의 관계
 
 This is a paragraph:
 
-class Board(models.Model):
-    title = models.CharField(max_length=128,
-                                   verbose_name='제목')
-    contents = models.TextField(verbose_name='내용')
-    writer = models.ForeignKey('fcuse.Fcuser', on_delete=models.CASCADE,
-                                        verbose_name='작성자')
+    class Board(models.Model):
+        title = models.CharField(max_length=128,
+                                       verbose_name='제목')
+        contents = models.TextField(verbose_name='내용')
+        writer = models.ForeignKey('fcuse.Fcuser', on_delete=models.CASCADE,
+                                            verbose_name='작성자')
 
-    registered dttm = models.DateTimeField(auto_now_add=True,
-                                                       verbose_name='등록시간')
+        registered dttm = models.DateTimeField(auto_now_add=True,
+                                                           verbose_name='등록시간')
 
 
-    def __str__(self):
-        return self.title
+        def __str__(self):
+            return self.title
 
 end code block
 
@@ -101,41 +101,41 @@ end code block
 
 This is a paragraph:
 
-from django.shortcuts import render, redirect
-from fcuser.models import Fcuser
-from .models import Board
-from .forms import BoardForm
+    from django.shortcuts import render, redirect
+    from fcuser.models import Fcuser
+    from .models import Board
+    from .forms import BoardForm
 
-def board_detail(request, pk):
+    def board_detail(request, pk):
 
-    return render(request, 'board_detail.html')
-
-
-
-def board_write(request):
-    if request.method == 'POST':
-        form = BoardForm(request.POST)
-        if form.is_valid():
-            user_id = request.session.get('user')
-            fcuser = Fcuser.objects.get(pk=user_id)
-
-            board = Board()
-            board.title = form.cleaned_data['title']
-            board.contents = form.cleaned_data['contents']
-            board.writer = fcuser
-            board.save()
+        return render(request, 'board_detail.html')
 
 
-            return redirect('/board/list/')
-    else:
-        form = BoardForm()
 
-     return render(request, 'board_write.html', {'form': form})
+    def board_write(request):
+        if request.method == 'POST':
+            form = BoardForm(request.POST)
+            if form.is_valid():
+                user_id = request.session.get('user')
+                fcuser = Fcuser.objects.get(pk=user_id)
+
+                board = Board()
+                board.title = form.cleaned_data['title']
+                board.contents = form.cleaned_data['contents']
+                board.writer = fcuser
+                board.save()
 
 
-def board_list(request):
-    boards = Board.object.all().order_by('-id')
-    return render(request, 'board_list.html', {'boards': boards})
+                return redirect('/board/list/')
+        else:
+            form = BoardForm()
+
+         return render(request, 'board_write.html', {'form': form})
+
+
+    def board_list(request):
+        boards = Board.object.all().order_by('-id')
+        return render(request, 'board_list.html', {'boards': boards})
 
 end code block
 
