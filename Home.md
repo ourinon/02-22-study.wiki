@@ -26,7 +26,7 @@ html 상 로직
 
 This is a paragraph:
 
-{{ field.field.widget.name }}
+    {{ field.field.widget.name }}
 {% ifequal field.name 'contents' %}
 {% endifequal %}
 
